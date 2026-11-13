@@ -25,7 +25,7 @@ function HomePage({ dashboard, onNavigate }) {
     <div className="space-y-10 pb-10">
       <section className="relative isolate min-h-[390px] overflow-hidden rounded-[28px] bg-[#153b32] text-white shadow-xl shadow-emerald-950/10">
         <img
-          src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1800&q=85"
+          src="https://static.vecteezy.com/system/resources/thumbnails/069/376/060/small/woman-chopping-fresh-colorful-bell-peppers-and-onions-on-a-wooden-cutting-board-in-a-bright-kitchen-photo.jpeg"
           alt="Mesa con platos frescos para compartir"
           className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
         />
@@ -36,7 +36,7 @@ function HomePage({ dashboard, onNavigate }) {
               {dateLabel} <span className="mx-2 text-white/50">/</span> DAVILONCHO
             </p>
             <h2 className="max-w-xl font-serif text-4xl leading-tight sm:text-5xl">
-              La semana sabe mejor cuando la tienes <span className="text-lime-200">a punto.</span>
+              Lo fácil sabe <span className="text-lime-200">mejor.</span>
             </h2>
             <p className="mt-4 max-w-lg text-sm leading-6 text-white/80 sm:text-base">
               Tus platos, tu plan y la compra de la semana, en un mismo sitio.

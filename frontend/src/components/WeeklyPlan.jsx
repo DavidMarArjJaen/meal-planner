@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import api from '../api/axios';
-import { Calendar, Plus, Trash2, FolderPlus, AlertCircle } from 'lucide-react';
+import { Calendar, Plus, Trash2, FolderPlus, AlertCircle, Shuffle } from 'lucide-react';
 
 const DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 const MEAL_TYPES = ['Desayuno', 'Almuerzo', 'Guarniciones', 'Snack', 'Cena'];
@@ -120,6 +120,73 @@ export default function WeeklyPlan() {
     } catch (err) {
       console.error('Error al crear plan:', err);
       alert('No se pudo crear el plan');
+    }
+  };
+
+  const [isGenerating, setIsGenerating] = useState(false);
+
+  // Generar un Plan Semanal Aleatorio
+  const handleGenerateRandomPlan = async () => {
+    if (availableMeals.length === 0) {
+      alert('Necesitas tener platos en el catálogo para generar un plan aleatorio.');
+      return;
+    }
+
+    setIsGenerating(true);
+    setErrorMsg(null);
+
+    try {
+      const mealSlots = ['Desayuno', 'Almuerzo', 'Cena'];
+      const generatedItems = [];
+
+      // Recorrer los 7 días de la semana
+      DAYS.forEach((day) => {
+        mealSlots.forEach((slot) => {
+          // Intentar filtrar platos que coincidan con el momento del día (ej. 'Desayuno')
+          const matchingMeals = availableMeals.filter(
+            (m) => (m.category || '').toLowerCase() === slot.toLowerCase()
+          );
+
+          // Si hay platos de esa categoría usamos esos; si no, usamos cualquiera del catálogo
+          const pool = matchingMeals.length > 0 ? matchingMeals : availableMeals;
+
+          // Elegir un plato al azar
+          const randomMeal = pool[Math.floor(Math.random() * pool.length)];
+          const mealId = randomMeal.meal_id || randomMeal.id;
+
+          generatedItems.push({
+            meal_id: Number(mealId),
+            day_of_week: day,
+            meal_type: slot,
+            servings: 1
+          });
+        });
+      });
+
+      // Enviar el nuevo plan completo al backend (POST /plans)
+      const todayStr = new Date().toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit' });
+      const payload = {
+        name: `Plan Aleatorio (${todayStr})`,
+        description: 'Generado automáticamente de forma aleatoria',
+        target_calories: 2000,
+        items: generatedItems
+      };
+
+      const res = await api.post('/plans', payload);
+
+      // Recargar la lista de planes y seleccionar el recién creado
+      await fetchData();
+      if (res.data?.id) {
+        setSelectedPlanId(res.data.id);
+        setCurrentPlanItems(res.data.items || []);
+      }
+    } catch (err) {
+      console.error('Error al generar plan aleatorio:', err.response?.data || err);
+      setErrorMsg(
+        err.response?.data?.detail || 'No se pudo generar el plan aleatorio. Revisa los platos del catálogo.'
+      );
+    } finally {
+      setIsGenerating(false);
     }
   };
 
@@ -291,7 +358,16 @@ export default function WeeklyPlan() {
           </div>
         </div>
       )}
-
+      {/* BOTÓN: Generar Plan Aleatorio */}
+          <button
+            onClick={handleGenerateRandomPlan}
+            disabled={isGenerating || availableMeals.length === 0}
+            className="px-3 py-2 bg-indigo-50 text-indigo-600 hover:bg-indigo-100 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+            title="Crear un plan semanal completo al azar"
+          >
+            <Shuffle className={`w-4 h-4 ${isGenerating ? 'animate-spin' : ''}`} />
+            <span>{isGenerating ? 'Generando...' : 'Plan Aleatorio'}</span>
+          </button>
       {/* Formulario para asignar platos */}
       <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-xs">
         <h3 className="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">

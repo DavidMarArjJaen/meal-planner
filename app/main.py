@@ -120,12 +120,25 @@ def create_meal_plan(plan: PlanCreate):
             created_plan = cursor.fetchone()
             plan_id = created_plan["id"]
 
-            # 2. Insertar cada plato asignado al plan
+            # 2. Insertar cada plato asignado al plan y recuperar su nombre desde 'meals'
             created_items = []
+
             insert_item_query = """
-                INSERT INTO meal_plan_items (plan_id, meal_id, day_of_week, meal_type, servings)
-                VALUES (%s, %s, %s, %s, %s)
-                RETURNING id, plan_id, meal_id, day_of_week, meal_type, servings;
+                WITH inserted AS (
+                    INSERT INTO meal_plan_items (plan_id, meal_id, day_of_week, meal_type, servings)
+                    VALUES (%s, %s, %s, %s, %s)
+                    RETURNING id, plan_id, meal_id, day_of_week, meal_type, servings
+                )
+                SELECT
+                    i.id,
+                    i.plan_id,
+                    i.meal_id,
+                    m.name AS meal_name,
+                    i.day_of_week,
+                    i.meal_type,
+                    i.servings
+                FROM inserted i
+                LEFT JOIN meals m ON i.meal_id = m.id;
             """
             for item in plan.items:
                 cursor.execute(insert_item_query, (
@@ -136,7 +149,6 @@ def create_meal_plan(plan: PlanCreate):
                     item.servings
                 ))
                 created_items.append(cursor.fetchone())
-
             # 3. Confirmar la transacción completa
             conn.commit()
 
@@ -750,4 +762,3 @@ def delete_weekly_plan_item(item_id: int):
     finally:
         cursor.close()
         conn.close()
-
