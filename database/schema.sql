@@ -61,7 +61,7 @@ CREATE TABLE IF NOT EXISTS meal_plan_items (
     ),
     servings INT DEFAULT 1 CHECK (servings > 0),
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-    
+
     -- Evita duplicar el mismo tipo de comida en el mismo día dentro del mismo plan
     CONSTRAINT unique_meal_slot_per_day UNIQUE (plan_id, day_of_week, meal_type)
 );

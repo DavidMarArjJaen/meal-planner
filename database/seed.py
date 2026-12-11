@@ -1,112 +1,60 @@
-import os
+"""Carga el catálogo de platos de `meals_data.json` en la base de datos.
+
+Es idempotente: si un plato ya existe (mismo nombre) se actualiza su descripción,
+etiquetas e ingredientes; si no, se crea.
+
+Uso (desde la raíz del proyecto):
+    python -m database.seed
+"""
 import json
-import psycopg2
-from dotenv import load_dotenv
+import sys
+from pathlib import Path
 
-load_dotenv()
+# Permite también `python database/seed.py`.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-JSON_FILE_PATH = os.path.join(os.path.dirname(__file__), "meals_data.json")
-ALLOWED_TAGS = {
-    "Desayuno",
-    "Comida/Cena",
-    "Snack",
-    "Ligero",
-    "Alba",
-    "Guarniciones",
-}
+from app.database import connect  # noqa: E402
+from app.repositories.meals import save_meal_relations  # noqa: E402
+from app.schemas import MealCreate  # noqa: E402
 
-def load_json_data(filepath):
-    if not os.path.exists(filepath):
+JSON_FILE_PATH = Path(__file__).with_name("meals_data.json")
+
+
+def load_meals(filepath: Path) -> list[MealCreate]:
+    """Lee el JSON y lo valida con el mismo esquema que usa la API."""
+    if not filepath.exists():
         raise FileNotFoundError(f"No se encontró el archivo {filepath}")
-    
-    with open(filepath, "r", encoding="utf-8") as f:
-        return json.load(f)
+    with open(filepath, encoding="utf-8") as f:
+        return [MealCreate.model_validate(item) for item in json.load(f)]
 
-def seed_database():
-    meals_data = load_json_data(JSON_FILE_PATH)
-    conn = None
 
+def seed_database() -> None:
+    meals = load_meals(JSON_FILE_PATH)
+
+    conn = connect()
     try:
-        conn = psycopg2.connect(
-            dbname=os.getenv("DB_NAME"),
-            user=os.getenv("DB_USER"),
-            password=os.getenv("DB_PASSWORD"),
-            host=os.getenv("DB_HOST"),
-            port=os.getenv("DB_PORT")
-        )
-        cur = conn.cursor()
-        for tag in sorted(ALLOWED_TAGS):
-            cur.execute(
-                "INSERT INTO tags (name) VALUES (%s) ON CONFLICT (name) DO NOTHING;",
-                (tag,),
-            )
-
-        for item in meals_data:
-            meal_tags = set(item.get("tags", []))
-            invalid_tags = meal_tags - ALLOWED_TAGS
-            if invalid_tags:
-                raise ValueError(f"Etiquetas no permitidas en {item.get('name')}: {sorted(invalid_tags)}")
-
-            cur.execute("SELECT id FROM meals WHERE name = %s ORDER BY id LIMIT 1;", (item["name"],))
-            row = cur.fetchone()
-            if row:
-                meal_id = row[0]
-                cur.execute(
-                    "UPDATE meals SET description = %s WHERE id = %s;",
-                    (item.get("description", ""), meal_id),
-                )
-            else:
-                cur.execute(
-                    "INSERT INTO meals (name, description) VALUES (%s, %s) RETURNING id;",
-                    (item["name"], item.get("description", "")),
-                )
-                meal_id = cur.fetchone()[0]
-
-            cur.execute("DELETE FROM meal_tags WHERE meal_id = %s;", (meal_id,))
-            cur.execute("DELETE FROM meal_ingredients WHERE meal_id = %s;", (meal_id,))
-
-            for tag in meal_tags:
-                cur.execute("SELECT id FROM tags WHERE name = %s;", (tag,))
-                tag_id = cur.fetchone()[0]
-                cur.execute(
-                    "INSERT INTO meal_tags (meal_id, tag_id) VALUES (%s, %s) ON CONFLICT DO NOTHING;",
-                    (meal_id, tag_id),
-                )
-
-            for ingredient in item.get("ingredients", []):
-                ingredient_name = ingredient.get("name", "").strip()
-                if not ingredient_name:
-                    continue
-                cur.execute(
-                    """
-                    INSERT INTO ingredients (name) VALUES (%s)
-                    ON CONFLICT (name) DO UPDATE SET name = EXCLUDED.name
-                    RETURNING id;
-                    """,
-                    (ingredient_name,),
-                )
-                ingredient_id = cur.fetchone()[0]
-                cur.execute(
-                    """
-                    INSERT INTO meal_ingredients (meal_id, ingredient_id, amount, unit)
-                    VALUES (%s, %s, %s, %s)
-                    ON CONFLICT (meal_id, ingredient_id)
-                    DO UPDATE SET amount = EXCLUDED.amount, unit = EXCLUDED.unit;
-                    """,
-                    (meal_id, ingredient_id, ingredient.get("amount", 1), ingredient.get("unit", "ud")),
-                )
-
+        with conn.cursor() as cur:
+            for meal in meals:
+                cur.execute("SELECT id FROM meals WHERE name = %s ORDER BY id LIMIT 1;", (meal.name,))
+                row = cur.fetchone()
+                if row:
+                    meal_id = row["id"]
+                    cur.execute("UPDATE meals SET description = %s WHERE id = %s;", (meal.description, meal_id))
+                else:
+                    cur.execute(
+                        "INSERT INTO meals (name, description) VALUES (%s, %s) RETURNING id;",
+                        (meal.name, meal.description),
+                    )
+                    meal_id = cur.fetchone()["id"]
+                save_meal_relations(cur, meal_id, meal)
         conn.commit()
-        cur.close()
-        print(f"Carga completada: {len(meals_data)} platos procesados.")
-
+        print(f"Carga completada: {len(meals)} platos procesados.")
     except Exception as e:
-        if conn:
-            conn.rollback()
+        conn.rollback()
         raise RuntimeError(f"Error durante la carga inicial: {e}") from e
     finally:
-        if conn:
-            conn.close()
+        conn.close()
+
 
 if __name__ == "__main__":
     seed_database()

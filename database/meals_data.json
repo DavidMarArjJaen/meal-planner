@@ -39,7 +39,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -192,7 +192,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -294,12 +294,12 @@
       {
         "name": "Huevo",
         "amount": 2,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Plátano",
         "amount": 1,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Tomate frito",
@@ -328,7 +328,7 @@
       {
         "name": "Huevo",
         "amount": 1,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Guisantes",
@@ -343,7 +343,7 @@
       {
         "name": "Salsa de soja",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -377,12 +377,12 @@
       {
         "name": "Salsa de soja",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       },
       {
         "name": "Aceite de sésamo",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -406,7 +406,7 @@
       {
         "name": "Huevo",
         "amount": 2,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Queso pecorino",
@@ -450,7 +450,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 2,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -474,7 +474,7 @@
       {
         "name": "Huevo",
         "amount": 2,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Queso rallado",
@@ -514,7 +514,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -572,7 +572,7 @@
       {
         "name": "Tortillas de trigo",
         "amount": 2,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Pimiento rojo",
@@ -587,7 +587,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -616,7 +616,7 @@
       {
         "name": "Tortillas de trigo",
         "amount": 1,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Tomate",
@@ -650,7 +650,7 @@
       {
         "name": "Tortillas de trigo",
         "amount": 2,
-        "unit": "unidades"
+        "unit": "ud"
       }
     ]
   },
@@ -669,7 +669,7 @@
       {
         "name": "Tortillas de trigo",
         "amount": 2,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Pimiento rojo",
@@ -684,7 +684,7 @@
       {
         "name": "Especias Tex-Mex",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -752,7 +752,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 3,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -771,7 +771,7 @@
       {
         "name": "Huevo",
         "amount": 2,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Jamón ibérico",
@@ -781,7 +781,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 3,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -795,7 +795,7 @@
       {
         "name": "Huevo",
         "amount": 4,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Atún en conserva",
@@ -805,7 +805,7 @@
       {
         "name": "Mayonesa",
         "amount": 2,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -819,7 +819,7 @@
       {
         "name": "Huevo",
         "amount": 3,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Setas variadas",
@@ -834,7 +834,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -848,7 +848,7 @@
       {
         "name": "Huevo",
         "amount": 3,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Espinacas frescas",
@@ -863,7 +863,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -877,7 +877,7 @@
       {
         "name": "Huevo",
         "amount": 3,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Habitas baby",
@@ -892,7 +892,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -911,7 +911,7 @@
       {
         "name": "Huevo",
         "amount": 4,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Cebolla",
@@ -921,7 +921,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 4,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -940,7 +940,7 @@
       {
         "name": "Huevo",
         "amount": 3,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Cebolla",
@@ -950,7 +950,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 2,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -984,12 +984,12 @@
       {
         "name": "Huevo",
         "amount": 1,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 2,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1013,12 +1013,12 @@
       {
         "name": "Huevo",
         "amount": 2,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 2,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1047,7 +1047,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1061,12 +1061,12 @@
       {
         "name": "Pan de molde",
         "amount": 4,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Huevo",
         "amount": 2,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Lechuga",
@@ -1081,7 +1081,7 @@
       {
         "name": "Mayonesa",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1095,7 +1095,7 @@
       {
         "name": "Pan de molde",
         "amount": 4,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Atún en conserva",
@@ -1105,7 +1105,7 @@
       {
         "name": "Huevo",
         "amount": 1,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Lechuga",
@@ -1115,7 +1115,7 @@
       {
         "name": "Mayonesa",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1144,7 +1144,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1163,7 +1163,7 @@
       {
         "name": "Pan de hamburguesa",
         "amount": 1,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Queso cheddar",
@@ -1207,7 +1207,7 @@
       {
         "name": "Huevo",
         "amount": 1,
-        "unit": "unidades"
+        "unit": "ud"
       }
     ]
   },
@@ -1236,7 +1236,7 @@
       {
         "name": "Huevo",
         "amount": 1,
-        "unit": "unidades"
+        "unit": "ud"
       }
     ]
   },
@@ -1270,7 +1270,7 @@
       {
         "name": "Salsa de soja",
         "amount": 2,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1294,12 +1294,12 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 2,
-        "unit": "cucharadas"
+        "unit": "cda"
       },
       {
         "name": "Romero",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1328,7 +1328,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1352,7 +1352,7 @@
       {
         "name": "Huevo",
         "amount": 1,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Cebolla",
@@ -1415,7 +1415,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1444,7 +1444,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1468,7 +1468,7 @@
       {
         "name": "Huevo",
         "amount": 1,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Patata",
@@ -1478,7 +1478,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 3,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1507,7 +1507,7 @@
       {
         "name": "Huevo",
         "amount": 1,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Lechuga",
@@ -1536,7 +1536,7 @@
       {
         "name": "Huevo",
         "amount": 1,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Tomate triturado",
@@ -1575,7 +1575,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1599,12 +1599,12 @@
       {
         "name": "Especias para pinchitos",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       },
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1633,7 +1633,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1658,7 +1658,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1692,7 +1692,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 3,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1722,7 +1722,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1746,7 +1746,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 3,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1775,7 +1775,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1799,12 +1799,12 @@
       {
         "name": "Guindilla",
         "amount": 1,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 3,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1838,7 +1838,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1873,7 +1873,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 2,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1902,12 +1902,12 @@
       {
         "name": "Huevo",
         "amount": 1,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 2,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1941,7 +1941,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 2,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1970,7 +1970,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -1999,12 +1999,12 @@
       {
         "name": "Huevo",
         "amount": 1,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Mayonesa",
         "amount": 2,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -2038,7 +2038,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 2,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -2072,7 +2072,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -2106,7 +2106,7 @@
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 1,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -2135,12 +2135,12 @@
       {
         "name": "Huevo",
         "amount": 1,
-        "unit": "unidades"
+        "unit": "ud"
       },
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 2,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   },
@@ -2164,12 +2164,12 @@
       {
         "name": "Miel de caña",
         "amount": 2,
-        "unit": "cucharadas"
+        "unit": "cda"
       },
       {
         "name": "Aceite de oliva virgen extra",
         "amount": 3,
-        "unit": "cucharadas"
+        "unit": "cda"
       }
     ]
   }

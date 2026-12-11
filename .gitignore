@@ -7,23 +7,19 @@ node_modules/
 .env*.local
 
 # Builds y caché
-.next/
-out/
 dist/
 build/
 
 # Archivos de sistema operativo
 .DS_Store
 Thumbs.db
+*:Zone.Identifier
+
+# Entorno virtual y caché de Python
 .venv/
-
-# Archivos extra innecesarios 
-Comandos utiles.txt
-database_schema.png:Zone.Identifier
-
-# Archivos de compilación y caché de Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
 .pytest_cache/
+
+# Notas personales
+Comandos utiles.txt

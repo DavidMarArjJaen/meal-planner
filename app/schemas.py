@@ -1,109 +1,125 @@
 from datetime import date
-from typing import List, Literal, Optional
-from pydantic import BaseModel, ConfigDict, Field
+from typing import Annotated, Literal, get_args
+
+from pydantic import AliasChoices, BaseModel, Field, StringConstraints, field_validator
 
 # ------------------------------------------------------------------
-# CONFIGURACIÓN BASE (Opcional: Facilita la conversión desde el ORM)
+# VALORES PERMITIDOS (deben coincidir con los CHECK de database/schema.sql)
 # ------------------------------------------------------------------
-class BaseSchema(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
+MealTag = Literal["Desayuno", "Comida/Cena", "Snack", "Ligero", "Alba", "Guarniciones"]
+Day = Literal["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
+MealSlot = Literal["Desayuno", "Almuerzo", "Guarniciones", "Snack", "Cena"]
+
+MEAL_TAGS: tuple[str, ...] = get_args(MealTag)
+
+# Sinónimos de unidades -> forma canónica, para que la lista de la compra
+# pueda sumar "unidades" con "ud" o "cucharadas" con "cda".
+UNIT_ALIASES = {
+    "unidad": "ud",
+    "unidades": "ud",
+    "uds": "ud",
+    "cucharada": "cda",
+    "cucharadas": "cda",
+    "cdas": "cda",
+}
+
+TrimmedStr = Annotated[str, StringConstraints(strip_whitespace=True)]
 
 
 # ------------------------------------------------------------------
-# ESQUEMAS PARA PLATOS / COMIDAS (MEALS)
+# PLATOS (MEALS)
 # ------------------------------------------------------------------
-class MealIngredientCreate(BaseModel):
-    name: str
-    amount: float
-    unit: str
+class MealIngredient(BaseModel):
+    name: TrimmedStr = Field(..., min_length=1, max_length=120)
+    amount: float = Field(1, ge=0)
+    unit: TrimmedStr = Field("ud", min_length=1, max_length=30)
+
+    @field_validator("unit")
+    @classmethod
+    def normalize_unit(cls, value: str) -> str:
+        value = value.lower()
+        return UNIT_ALIASES.get(value, value)
 
 
-MealTag = Literal[
-    "Desayuno",
-    "Comida/Cena",
-    "Snack",
-    "Ligero",
-    "Alba",
-    "Guarniciones",
-]
+class MealCreate(BaseModel):
+    name: TrimmedStr = Field(..., min_length=2, max_length=120)
+    description: str | None = None
+    tags: list[MealTag] = Field(default_factory=list)
+    ingredients: list[MealIngredient] = Field(default_factory=list)
 
 
-class MealResponse(BaseSchema):
+class MealResponse(BaseModel):
     meal_id: int
     meal_name: str
-    description: Optional[str] = None
-    tags: List[MealTag] = Field(default_factory=list)
-    ingredients_list: Optional[str] = None
-    ingredients: List[MealIngredientCreate] = Field(default_factory=list)
-
-
-
+    description: str | None = None
+    tags: list[MealTag] = Field(default_factory=list)
+    ingredients_list: str | None = None
+    ingredients: list[MealIngredient] = Field(default_factory=list)
 
 
 class FiltersApplied(BaseModel):
-    """
-    Filtros aplicados en la consulta.
-    """
-    tag: Optional[MealTag] = None
+    tag: MealTag | None = None
     limit: int
 
 
 class MealListResponse(BaseModel):
-    """
-    Respuesta envolvente para la lista de comidas.
-    """
     total_returned: int
     filters_applied: FiltersApplied
-    meals: List[MealResponse]
-
-class MealCreate(BaseModel):
-    name: str = Field(..., min_length=2, max_length=120)
-    description: Optional[str] = None
-    tags: List[MealTag] = Field(default_factory=list)
-    ingredients: Optional[List[MealIngredientCreate]] = Field(default_factory=list)
+    meals: list[MealResponse]
 
 
 # ------------------------------------------------------------------
-# ESQUEMAS PARA PLANES DE COMIDA
+# PLANES DE COMIDA
 # ------------------------------------------------------------------
 class PlanItemCreate(BaseModel):
     meal_id: int
-    day_of_week: str = Field(..., description="Lunes, Martes, Miércoles, Jueves, Viernes, Sábado, Domingo")
-    meal_type: str = Field(..., description="Desayuno, Almuerzo, Guarniciones, Snack, Cena")
-    servings: Optional[int] = Field(1, ge=1)
+    day_of_week: Day
+    meal_type: MealSlot
+    servings: int = Field(1, ge=1)
 
 
 class PlanCreate(BaseModel):
-    name: str = Field(..., min_length=3, max_length=120)
-    description: Optional[str] = None
-    start_date: Optional[date] = None
-    items: List[PlanItemCreate] = Field(default_factory=list)
+    name: TrimmedStr = Field(..., min_length=3, max_length=120)
+    description: str | None = None
+    start_date: date | None = None
+    items: list[PlanItemCreate] = Field(default_factory=list)
 
 
-class PlanItemResponse(PlanItemCreate, BaseSchema):
+class PlanItemResponse(PlanItemCreate):
     id: int
     plan_id: int
-    meal_name: Optional[str] = None
+    meal_name: str | None = None
 
 
-class PlanResponse(BaseSchema):
+class PlanResponse(BaseModel):
     id: int
     name: str
-    description: Optional[str] = None
-    start_date: Optional[date] = None
-    items: List[PlanItemResponse] = Field(default_factory=list)
+    description: str | None = None
+    start_date: date | None = None
+    items: list[PlanItemResponse] = Field(default_factory=list)
+
+
+class SlotAssignment(BaseModel):
+    """Asigna (o reemplaza) el plato de un hueco concreto de un plan."""
+
+    plan_id: int
+    day_of_week: Day
+    meal_type: MealSlot
+    meal_id: int
+    # `portions` se mantiene como alias por compatibilidad con clientes antiguos.
+    servings: int = Field(1, ge=1, validation_alias=AliasChoices("servings", "portions"))
 
 
 # ------------------------------------------------------------------
-# ESQUEMAS PARA LISTA DE LA COMPRA
+# LISTA DE LA COMPRA
 # ------------------------------------------------------------------
-class ShoppingListItem(BaseSchema):
+class ShoppingListItem(BaseModel):
     ingredient: str
     total_amount: float
     unit: str
 
 
-class ShoppingListResponse(BaseSchema):
+class ShoppingListResponse(BaseModel):
     plan_id: int
     plan_name: str
-    items: List[ShoppingListItem]
+    items: list[ShoppingListItem]
