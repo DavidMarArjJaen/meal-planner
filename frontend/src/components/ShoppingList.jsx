@@ -136,8 +136,22 @@ function PlanShoppingList({ plans, plansLoading, plansError, activePlan, onSelec
 
   const handleCopy = async () => {
     setCopyError('');
+    const text = buildShareText(activePlan?.name ?? 'Plan Semanal', items);
     try {
-      await navigator.clipboard.writeText(buildShareText(activePlan?.name ?? 'Plan Semanal', items));
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        // Fallback para HTTP en red local (donde navigator.clipboard no está disponible).
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        if (!ok) throw new Error('execCommand copy failed');
+      }
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
